@@ -24,24 +24,27 @@
   ];
   var SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
 
+  var COLORS = { white: ["أبيض", "#ffffff"], sage: ["أخضر تفصيلة", "#316D5C"], navy: ["كحلي", "#26364F"],
+    black: ["أسود", "#2A2B2C"], sky: ["سماوي", "#9DB4C0"] };
   var PRODUCTS = [
-    { id: "coat-f", slug: "coat-f", cat: "balto", name: "بالطو طويل، قَصّة بناتي", price: 520,
+    { id: "coat-f", file: "coat_f", slug: "coat-f", cat: "balto", name: "بالطو طويل، قَصّة بناتي", price: 520,
       desc: "بالطو بقفل، قماش مريح للشيفت الطويل، والاسم مطرّز على الصدر.",
-      colors: [{ key: "white", label: "أبيض", hex: "#F5F2E9", img: "img/coat_f_white.jpg" }] },
-    { id: "coat-m", slug: "coat-m", cat: "balto", name: "بالطو طويل، قَصّة رجالي", price: 520,
+      keys: ["white"], x: 61.2, ny: 27.4, my: 33.5, mw: 6.8, worn: "img/lab.jpg", wornAlt: "بالطو ملبوس" },
+    { id: "coat-m", file: "coat_m", slug: "coat-m", cat: "balto", name: "بالطو طويل، قَصّة رجالي", price: 520,
       desc: "بالطو بقفل وجيوب، قصّة واسعة ومريحة، والاسم مطرّز على الصدر.",
-      colors: [{ key: "white", label: "أبيض", hex: "#F5F2E9", img: "img/coat_m_white.jpg" }] },
-    { id: "scrub-f", slug: "scrub-f", cat: "scrub", name: "سكراب تونيك، كم طويل", price: 600,
+      keys: ["white"], x: 62.2, ny: 27.4, my: 34.5, mw: 7.5, worn: "img/omar_h.jpg", wornAlt: "بالطو ملبوس" },
+    { id: "scrub-f", file: "scrub_f", slug: "scrub-f", cat: "scrub", name: "سكراب تونيك، كم طويل", price: 600,
       desc: "سكراب كم طويل بقماش خفيف، بيستحمل الغسيل، والاسم مطرّز على الصدر.",
-      colors: [{ key: "sage", label: "أخضر تفصيلة", hex: "#5D9B89", img: "img/scrub_f_sage.jpg" },
-               { key: "navy", label: "كحلي", hex: "#26364F", img: "img/scrub_f_navy.jpg" },
-               { key: "black", label: "أسود", hex: "#191919", img: "img/scrub_f_black.jpg" }] },
-    { id: "scrub-m", slug: "scrub-m", cat: "scrub", name: "سكراب كلاسيك، نص كم", price: 600,
-      desc: "سكراب كم قصير لنص السنة، نفس الخامة ونفس الاسم المطرّز.",
-      colors: [{ key: "sage", label: "أخضر تفصيلة", hex: "#5D9B89", img: "img/scrub_f_sage.jpg" },
-               { key: "navy", label: "كحلي", hex: "#26364F", img: "img/scrub_f_navy.jpg" },
-               { key: "black", label: "أسود", hex: "#191919", img: "img/scrub_f_black.jpg" }] }
+      keys: ["sage", "navy", "black", "sky"], x: 64, ny: 29.8, my: 37.5, mw: 7.8, worn: "img/scrubw.jpg", wornAlt: "سكراب ملبوس" },
+    { id: "scrub-m", file: "scrub_m", slug: "scrub-m", cat: "scrub", name: "سكراب كلاسيك، نص كم", price: 600,
+      desc: "سكراب نص كم لنص السنة، نفس الخامة ونفس الاسم المطرّز.",
+      keys: ["sage", "navy", "black", "sky"], x: 65.8, ny: 32.5, my: 41.5, mw: 9.5, worn: "img/omar.jpg", wornAlt: "سكراب ملبوس" }
   ];
+  PRODUCTS.forEach(function (p) {
+    p.colors = p.keys.map(function (k) {
+      return { key: k, label: COLORS[k][0], hex: COLORS[k][1], img: "img/" + p.file + "_" + k + ".jpg" };
+    });
+  });
   var BOXES = [
     { id: "box-700", name: "البوكس الأساسي", price: 700, items: ["بالطو أو سكراب بالاسم", "كارت بكلامك إنت", "تغليف هدية"] },
     { id: "box-1100", name: "البوكس الكامل", price: 1100, items: ["بالطو أو سكراب بالاسم", "مج ووتر", "ستيكرز", "كارت بكلامك إنت"] },
@@ -50,13 +53,14 @@
   var GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية","القليوبية","البحيرة","الغربية","بورسعيد","دمياط","الإسماعيلية","السويس","كفر الشيخ","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
 
   var STEPS = [
-    { img: "img/machine.jpg", t: "بنطرّز على ماكينة", d: "التطريز بيتعمل على ماكينة بخيط، مش طبعة. الغرزة بتدخل القماش وبتفضل معاه." },
-    { img: "img/proof.jpg", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ التطريز غير لما توافق." },
-    { img: "img/scrub_f_sage.jpg", t: "بتشوف الغرزة قبل الشحن", d: "بنصوّرك القطعة بعد التطريز، ولو فيها أي حاجة بنعدّلها قبل ما تخرج." }
+    { img: "img/machine.jpg", pos: "50% 70%", t: "بنطرّز على ماكينة", d: "التطريز بيتعمل على ماكينة بخيط، مش طبعة. الغرزة بتدخل القماش وبتفضل معاه." },
+    { img: "img/proof.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ التطريز غير لما توافق." },
+    { img: "img/macro.jpg", pos: "50% 50%", t: "التطريز عن قرب", d: "بتشوف الغرزة على الطبيعة قبل الشحن، ولو فيها أي حاجة بنعدّلها." }
   ];
   var POCKET = [
-    { img: "img/m/daisy.png", cap: "ياسمين" }, { img: "img/m/tooth.png", cap: "سنة" },
-    { img: "img/m/coffee.png", cap: "قهوة" }, { img: "img/m/micro.png", cap: "ميكروسكوب" }
+    { id: "coat-f", color: "white", thread: "#316D5C", motif: "daisy", name: "د. ياسمين عادل" },
+    { id: "scrub-m", color: "navy", thread: "#FFFAE3", motif: "coffee", name: "د. عمر خالد" },
+    { id: "coat-m", color: "white", thread: "#26364F", motif: "tooth", name: "د. أحمد سامي" }
   ];
   var FAQ = [
     { q: "الاسم بيطلع إزاي بالظبط؟", a: "بنطرّزه بالخيط على الماكينة. إنت بتختار لون الخيط، وبنبعتلك صورة الحروف قبل ما نبدأ التطريز." },
@@ -180,19 +184,28 @@
       '</div>' +
     '</section>' +
     '<section class="tm-sec tm-w"><div class="tm-cat">' +
-      '<a class="tm-cat-card" href="#list/scrub"><img src="img/scrub_f_sage.jpg" alt="سكراب" /><span>سكراب</span></a>' +
-      '<a class="tm-cat-card" href="#list/balto"><img src="img/coat_f_white.jpg" alt="بالطو" /><span>بالطو</span></a>' +
+      '<a class="tm-cat-card" href="#list/scrub"><img src="img/omar.jpg" style="object-position:50% 12%" alt="دكتور لابس سكراب" /><span>سكراب</span></a>' +
+      '<a class="tm-cat-card" href="#list/balto"><img src="img/yasmin.jpg" style="object-position:50% 18%" alt="دكتورة لابسة بالطو" /><span>بالطو</span></a>' +
     '</div></section>' +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">إزاي اسمك يطلع صح</h2><div class="tm-st3">' +
       STEPS.map(function (s) {
-        return '<div class="tm-st"><div class="tm-st-im"><img src="' + s.img + '" alt="' + esc(s.t) + '" loading="lazy" /></div><b>' + esc(s.t) + '</b><p class="tm-mut tm-sm">' + esc(s.d) + "</p></div>";
+        return '<div class="tm-st"><div class="tm-st-im"><img src="' + s.img + '" style="object-position:' + s.pos + '" alt="' + esc(s.t) + '" loading="lazy" /></div><b>' + esc(s.t) + '</b><p class="tm-mut tm-sm">' + esc(s.d) + "</p></div>";
       }).join("") +
     '</div></section>' +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">وممكن رسمة على الجيب</h2>' +
       '<p class="tm-mut tm-pocket-sub">وردة، أو سنة، أو كوباية قهوة. إنت بتختار.</p>' +
-      '<div class="tm-pocket-row">' + POCKET.map(function (p) {
-        return '<figure><img src="' + p.img + '" alt="' + esc(p.cap) + '" loading="lazy" /><figcaption>' + esc(p.cap) + "</figcaption></figure>";
-      }).join("") + "</div></section>" +
+      '<div class="tm-pocket-row">' +
+        '<figure><img src="img/tulips.jpg" alt="توليب على جيب سكراب" loading="lazy" /></figure>' +
+        POCKET.map(function (p) {
+          var pr = product(p.id), c = pr.colors.filter(function (x) { return x.key === p.color; })[0] || pr.colors[0];
+          var mo = MOTIFS.filter(function (m) { return m.key === p.motif; })[0];
+          return '<figure class="tm-pocket-pv" data-pv data-name-value="' + esc(p.name) + '" data-name-size="5.4" ' +
+            'style="--nx:' + pr.x + ';--ny:' + pr.ny + ';--mx:' + pr.x + ';--my:' + pr.my + ';--mw:' + pr.mw + '">' +
+            '<img src="' + c.img + '" alt="' + esc(p.name) + '" loading="lazy" />' +
+            '<span class="tm-pv-name" data-pv-name style="--tc:' + p.thread + '"></span>' +
+            '<img class="tm-pv-motif" data-pv-motif src="' + mo.img + '" alt="' + esc(mo.label) + '" />' +
+            "</figure>";
+        }).join("") + "</div></section>" +
     '<section class="tm-gift"><div class="tm-w tm-gift-grid"><div class="tm-gift-txt">' +
       '<h2>هدية لحد داخل طب السنّة دي؟</h2>' +
       '<p>بوكس فيه البالطو باسمه، ومج ووتر، وستيكرز، وكارت بكلامك إنت.</p>' +
@@ -241,7 +254,8 @@
     var col = p.colors[0];
     var base = p.price;
     var withName = base + C.embroidery;
-    return '<section class="tm-gal"><div class="tm-pv" data-pv data-name-size="4.4" data-pv-main>' +
+    return '<section class="tm-gal"><div class="tm-pv" data-pv data-name-size="4.4" data-pv-main ' +
+        'style="--nx:' + p.x + ';--ny:' + p.ny + ';--mx:' + p.x + ';--my:' + p.my + ';--mw:' + p.mw + '">' +
         '<img class="tm-pv-img" id="pImg" src="' + col.img + '" alt="' + esc(p.name) + '" />' +
         '<span class="tm-pv-name" data-pv-name aria-hidden="true"></span>' +
         '<img class="tm-pv-motif" data-pv-motif hidden alt="" />' +
@@ -283,6 +297,10 @@
       "</div>" +
       '<p class="tm-pd-delivery">بيوصل خلال ٥ لـ ٧ أيام من موافقتك على الاسم.</p>' +
     "</section>" +
+    '<section class="tm-sec tm-w"><h2 class="tm-sec-h">شكله على الطبيعة</h2><div class="tm-pocket-row tm-two">' +
+      '<figure><img src="img/macro.jpg" alt="التطريز عن قرب" loading="lazy" /><figcaption>التطريز عن قرب</figcaption></figure>' +
+      '<figure><img src="' + p.worn + '" alt="' + esc(p.wornAlt) + '" loading="lazy" /><figcaption>وهو ملبوس</figcaption></figure>' +
+    "</div></section>" +
     '<section class="tm-sec tm-w tm-acc">' +
       "<details open><summary>الخامة والتفصيل</summary><div class=\"tm-acc-body\"><p>" + esc(p.desc) + "</p><p>الأسماء بتتطرّز بخيط على ماكينة، وبنبعتلك صورة الحروف قبل التطريز.</p></div></details>" +
       "<details><summary>الشحن والاستبدال</summary><div class=\"tm-acc-body\"><p>الشحن " + C.shipping + " ج.م لكل محافظات مصر.</p><p>بيوصل خلال ٥ لـ ٧ أيام من موافقتك على الاسم.</p><p>أي عيب صناعة أو غلط من عندنا بنستبدله على حسابنا.</p></div></details>" +
@@ -302,6 +320,12 @@
       if (hero) hero.addEventListener("input", function () {
         S.name = hero.value.replace(/[<>"&]/g, "");
         paintPreview($(".tm-hero .tm-pv"));
+      $$(".tm-pocket-pv").forEach(function (fig) {
+        var lbl = $("[data-pv-name]", fig);
+        if (lbl) { var t = fig.getAttribute("data-name-value") || ""; lbl.textContent = t;
+          var base = parseFloat(fig.getAttribute("data-name-size") || "5.4");
+          lbl.style.setProperty("--fs", (base * Math.min(1, 16 / Math.max(t.length, 16))).toFixed(2)); }
+      });
       });
       $$("[data-cut]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -311,6 +335,12 @@
         });
       });
       paintPreview($(".tm-hero .tm-pv"));
+      $$(".tm-pocket-pv").forEach(function (fig) {
+        var lbl = $("[data-pv-name]", fig);
+        if (lbl) { var t = fig.getAttribute("data-name-value") || ""; lbl.textContent = t;
+          var base = parseFloat(fig.getAttribute("data-name-size") || "5.4");
+          lbl.style.setProperty("--fs", (base * Math.min(1, 16 / Math.max(t.length, 16))).toFixed(2)); }
+      });
     }
     if (view === "p") bindProduct(arg);
     if (view === "cart") bindCart();

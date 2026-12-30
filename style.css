@@ -418,3 +418,14 @@ body{padding-bottom:64px}
 /* thanks extras */
 .tm-wa-note{background:var(--tm-s1);border-radius:var(--tm-r);padding:12px 14px;font-size:14.5px;line-height:1.8;margin-top:16px}
 .tm-small-link{display:inline-block;margin-top:14px;color:var(--tm-s7);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+
+/* pocket preview cards + product "on the body" strip */
+.tm-pocket-row figure{position:relative;overflow:hidden;background:var(--tm-oat);margin:0}
+.tm-pocket-pv{container-type:inline-size}
+.tm-pocket-pv .tm-pv-name{position:absolute;left:calc(var(--nx,61) * 1%);top:calc(var(--ny,27) * 1%);transform:translate(-50%,-100%);
+  font-family:var(--tm-name-font);font-weight:700;font-size:calc(var(--fs,4.6) * 1cqw);line-height:1.35;color:var(--tc,#316D5C);
+  white-space:nowrap;pointer-events:none;filter:drop-shadow(0 .5px .5px #0004)}
+.tm-pocket-pv .tm-pv-motif{position:absolute;left:calc(var(--mx,61) * 1%);top:calc(var(--my,34) * 1%);width:calc(var(--mw,7) * 1%);
+  transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 .6px .6px #0004)}
+.tm-two{grid-template-columns:1fr 1fr}
+@media(min-width:900px){.tm-two{grid-template-columns:1fr 1fr}}
