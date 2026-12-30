@@ -120,9 +120,19 @@
   }
 
   /* ---------------- backend ---------------- */
+  function cid() {
+    try {
+      var v = localStorage.getItem("tm_cid");
+      if (!v) { v = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("tm_cid", v); }
+      return v;
+    } catch (e) { return "c-anon"; }
+  }
   function api(payload) {
     if (!C.api) return Promise.reject(new Error("no-backend"));
     payload.token = C.token;
+    payload.origin = location.origin;
+    payload.cid = cid();
+    if (payload.hp == null) payload.hp = "";
     return fetch(C.api, { method: "POST", body: JSON.stringify(payload), redirect: "follow" })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (!d || d.ok !== true) throw new Error((d && d.error) || "server"); return d; });
@@ -513,6 +523,7 @@
         '<option value="">اختار المحافظة</option>' + GOVS.map(function (g) { return "<option>" + g + "</option>"; }).join("") + "</select></div>" +
       '<div class="tm-field"><label class="tm-fl" for="coAddr">العنوان بالتفصيل</label>' +
       '<input id="coAddr" class="tm-in" type="text" placeholder="شارع، مبنى، دور، علامة مميزة" /></div>' +
+      '<input id="coHp" class="tm-hp-field" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="tm-field"><span class="tm-fl">طريقة العربون</span><div class="tm-pay-opts">' +
         '<label class="tm-pay-opt on"><input type="radio" name="pay" value="instapay" checked /><span><b>إنستاباي</b><small>تحوّل ' + C.deposit.amount + ' ج.م وبعدين ترفع صورة التحويل</small></span></label>' +
         '<label class="tm-pay-opt"><input type="radio" name="pay" value="wallet" /><span><b>محفظة موبايل</b><small>فودافون كاش / اتصالات كاش — نفس الخطوة</small></span></label>' +
@@ -555,8 +566,9 @@
       var btn = this; btn.disabled = true; btn.textContent = "بنبعت الطلب…";
       var sub = cartSubtotal(), total = sub + C.shipping;
       var no = orderNo();
+      var hpEl = $("#coHp");
       var payload = {
-        action: "order", orderNo: no,
+        action: "order", orderNo: no, hp: hpEl ? hpEl.value : "",
         customer: { name: name, phone: phone, gov: gov, address: addr },
         payment: pay,
         items: S.cart.map(function (l) {
@@ -775,6 +787,7 @@
         '<input id="tfOrg" class="tm-in" type="text" placeholder="مثلًا: عيادة النور" /></div>' +
       '<div class="tm-field"><label class="tm-fl" for="tfPhone">موبايل للتواصل</label>' +
         '<input id="tfPhone" class="tm-in" type="tel" dir="ltr" placeholder="01x xxxx xxxx" /></div>' +
+      '<input id="tfHp" class="tm-hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
       '<div class="tm-field"><span class="tm-fl">محتاجين إيه؟</span><div class="tm-tf-chips">' +
         '<button type="button" class="tm-tg on" data-piece>سكراب</button>' +
         '<button type="button" class="tm-tg on" data-piece>بالطو</button>' +
@@ -852,7 +865,8 @@
       if (!/^01[0-9]{9}$/.test(ph)) { err.textContent = "رقم الموبايل لازم ١١ رقم ويبدأ بـ ٠١."; err.hidden = false; return; }
       if (list.length < 1) { err.textContent = "ضيف سطر واحد على الأقل في الكشف."; err.hidden = false; return; }
       err.hidden = true; btn.disabled = true; btn.textContent = "بنبعت…";
-      api({ action: "quote", org: org, phone: ph, pieces: pieces.join(" / "), rows: list, page: location.href })
+      var hpq = $("#tfHp");
+      api({ action: "quote", hp: hpq ? hpq.value : "", org: org, phone: ph, pieces: pieces.join(" / "), rows: list, page: location.href })
         .then(function (r) {
           ok.textContent = "وصلنا كشفك ✓ رقم العرض " + (r.quoteNo || "") + " — هنرد عليك بعرض السعر على واتساب.";
           ok.hidden = false; btn.textContent = "اتبعت ✓";

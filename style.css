@@ -429,3 +429,7 @@ body{padding-bottom:64px}
   transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 .6px .6px #0004)}
 .tm-two{grid-template-columns:1fr 1fr}
 @media(min-width:900px){.tm-two{grid-template-columns:1fr 1fr}}
+
+/* honeypot: invisible to people, filled by bots */
+.tm-hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;
+  opacity:0!important;pointer-events:none!important;overflow:hidden!important}
