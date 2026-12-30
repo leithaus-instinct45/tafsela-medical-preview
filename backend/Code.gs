@@ -4,6 +4,11 @@
  * Data: one spreadsheet + one Drive folder, created on first use and remembered in Script Properties.
  */
 var TOKEN = 'tm-9f3c2a71b6';
+// The only host allowed to post. Apps Script exposes no request headers, so the page sends its
+// own origin in the body and we check that: a speed bump against drive-by posts, not a gate.
+var ALLOWED_HOSTS = ['leithaus-instinct45.github.io'];
+var RATE_GLOBAL_PER_MIN = 20;   // any burst bigger than this in one minute is dropped
+var RATE_CLIENT_PER_MIN = 4;    // and one client gets a handful
 var P = PropertiesService.getScriptProperties();
 var HDRS = ['رقم الطلب','التاريخ','الاسم','الموبايل','المحافظة','العنوان','القطع','المقاسات','الألوان','الكميات','الإجمالي','العربون','طريقة العربون','صورة التحويل','الحالة','تفاصيل JSON'];
 var QHDRS = ['رقم العرض','التاريخ','المكان','الموبايل','القطع المطلوبة','عدد الأسطر','الكشف','الحالة'];
@@ -12,12 +17,16 @@ function doPost(e) {
   try {
     var b = JSON.parse(e.postData.contents);
     if (String(b.token) !== TOKEN) return out({ ok: false, error: 'auth' });
+    if (!originOk(b)) return out({ ok: false, error: 'origin' });
+    if (b.hp) return out({ ok: true, orderNo: '', quoteNo: '', silent: true }); // honeypot: pretend, write nothing
+    if (isWrite(b.action) && rateLimited(b)) return out({ ok: false, error: 'rate' });
     if (b.action === 'order') return out(createOrder(b));
     if (b.action === 'file') return out(saveFile(b));
     if (b.action === 'attach') return out(attach(b));
     if (b.action === 'quote') return out(createQuote(b));
     if (b.action === 'lookup') return out(lookup(b));
     if (b.action === 'ping') return out(ping());
+    if (b.action === 'stats') return out(stats());
     if (b.action === 'admin_delete') return out(adminDelete(b));
     return out({ ok: false, error: 'unknown action' });
   } catch (err) {
@@ -26,6 +35,42 @@ function doPost(e) {
 }
 
 function doGet() { return out({ ok: true, service: 'tafsela-medical', ts: new Date().toISOString() }); }
+
+function hostOf(u) {
+  return String(u || '').replace(/^[a-z]+:\/\//i, '').split('/')[0].split(':')[0].toLowerCase();
+}
+
+function originOk(b) {
+  var h = hostOf(b.origin);
+  return !!h && ALLOWED_HOSTS.indexOf(h) >= 0;
+}
+
+function isWrite(a) {
+  return a === 'order' || a === 'quote' || a === 'file' || a === 'attach';
+}
+
+function rateLimited(b) {
+  var cache = CacheService.getScriptCache();
+  var minute = Math.floor(Date.now() / 60000);
+  var gk = 'g' + minute;
+  var g = Number(cache.get(gk) || 0);
+  if (g >= RATE_GLOBAL_PER_MIN) return true;
+  cache.put(gk, String(g + 1), 120);
+  var cid = String(b.cid || 'anon').slice(0, 80);
+  var h = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, cid)).slice(0, 12);
+  var ck = 'c' + h + '_' + minute;
+  var c = Number(cache.get(ck) || 0);
+  if (c >= RATE_CLIENT_PER_MIN) return true;
+  cache.put(ck, String(c + 1), 120);
+  return false;
+}
+
+function stats() {
+  var sh = sheetOf('الطلبات', HDRS), q = sheetOf('عروض الفرق', QHDRS);
+  var files = 0, it = folder().getFiles();
+  while (it.hasNext()) { it.next(); files++; }
+  return { ok: true, orders: Math.max(0, sh.getLastRow() - 1), quotes: Math.max(0, q.getLastRow() - 1), files: files };
+}
 
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
