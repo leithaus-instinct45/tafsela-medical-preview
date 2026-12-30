@@ -14,14 +14,6 @@
     { label: "أخضر", hex: "#316D5C" }, { label: "كحلي", hex: "#26364F" }, { label: "وردي", hex: "#B4675A" },
     { label: "أسود", hex: "#191919" }, { label: "كريمي", hex: "#FFFAE3" }, { label: "نعناعي", hex: "#BFE0D6" }
   ];
-  var MOTIFS = [
-    { key: "daisy", label: "ياسمين", img: "img/m/daisy.png" }, { key: "tulip", label: "توليب", img: "img/m/tulip.png" },
-    { key: "lavender", label: "لافندر", img: "img/m/lavender.png" }, { key: "tooth", label: "سنة", img: "img/m/tooth.png" },
-    { key: "mortar", label: "هاون", img: "img/m/mortar.png" }, { key: "micro", label: "ميكروسكوب", img: "img/m/micro.png" },
-    { key: "flask", label: "دورق", img: "img/m/flask.png" }, { key: "coffee", label: "قهوة", img: "img/m/coffee.png" },
-    { key: "moon", label: "هلال", img: "img/m/moon.png" }, { key: "cat", label: "قطة", img: "img/m/cat.png" },
-    { key: "books", label: "كتب", img: "img/m/books.png" }
-  ];
   var SIZES = ["S", "M", "L", "XL", "2XL", "3XL"];
 
   var COLORS = { white: ["أبيض", "#ffffff"], sage: ["أخضر تفصيلة", "#316D5C"], navy: ["كحلي", "#26364F"],
@@ -57,11 +49,6 @@
     { img: "img/proof.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ التطريز غير لما توافق." },
     { img: "img/macro.jpg", pos: "50% 50%", t: "التطريز عن قرب", d: "بتشوف الغرزة على الطبيعة قبل الشحن، ولو فيها أي حاجة بنعدّلها." }
   ];
-  var POCKET = [
-    { id: "coat-f", color: "white", thread: "#316D5C", motif: "daisy", name: "د. ياسمين عادل" },
-    { id: "scrub-m", color: "navy", thread: "#FFFAE3", motif: "coffee", name: "د. عمر خالد" },
-    { id: "coat-m", color: "white", thread: "#26364F", motif: "tooth", name: "د. أحمد سامي" }
-  ];
   var FAQ = [
     { q: "الاسم بيطلع إزاي بالظبط؟", a: "بنطرّزه بالخيط على الماكينة. إنت بتختار لون الخيط، وبنبعتلك صورة الحروف قبل ما نبدأ التطريز." },
     { q: "بيوصل امتى؟", a: "٥ لـ ٧ أيام من موافقتك على صورة الاسم." },
@@ -71,7 +58,7 @@
 
   /* ---------------- state ---------------- */
   var S = {
-    name: "", prefix: true, thread: THREADS[0], motif: null,
+    name: "", prefix: true, thread: THREADS[0],
     cart: load("tm_cart_v2", []),
     lastOrder: load("tm_last_order", null)
   };
@@ -100,11 +87,6 @@
     var fs = base * Math.min(1, 16 / Math.max(txt.length, 16));
     label.style.setProperty("--fs", fs.toFixed(2));
     if (txt) root.classList.add("is-typing");
-    var mi = $("[data-pv-motif]", root);
-    if (mi) {
-      if (S.motif) { mi.src = S.motif.img; mi.alt = S.motif.label; mi.hidden = false; }
-      else { mi.removeAttribute("src"); mi.hidden = true; }
-    }
     var tc = $("[data-pv-name]", root);
     if (tc && S.thread) tc.style.setProperty("--tc", S.thread.hex);
   }
@@ -114,7 +96,6 @@
       (opts.nameValue != null ? ' data-name-value="' + esc(opts.nameValue) + '"' : "") + '>' +
       '<img class="tm-pv-img" data-pv-img src="' + (opts.img || "") + '" alt="' + esc(opts.alt || "") + '" />' +
       '<span class="tm-pv-name" data-pv-name aria-hidden="true"></span>' +
-      '<img class="tm-pv-motif" data-pv-motif hidden alt="" style="--mx:' + (opts.mx || 61) + ';--my:' + (opts.my || 34) + ';--mw:' + (opts.mw || 7) + '" />' +
       (opts.hint ? '<span class="tm-pv-hint">' + opts.hint + '</span>' : "") +
       "</div>";
   }
@@ -194,28 +175,14 @@
       '</div>' +
     '</section>' +
     '<section class="tm-sec tm-w"><div class="tm-cat">' +
-      '<a class="tm-cat-card" href="#list/scrub"><img src="img/omar.jpg" style="object-position:50% 12%" alt="دكتور لابس سكراب" /><span>سكراب</span></a>' +
-      '<a class="tm-cat-card" href="#list/balto"><img src="img/yasmin.jpg" style="object-position:50% 18%" alt="دكتورة لابسة بالطو" /><span>بالطو</span></a>' +
+      '<a class="tm-cat-card" href="#list/scrub"><img src="img/scrub_f_sage.jpg" alt="سكراب أخضر تفصيلة" /><span>سكراب</span></a>' +
+      '<a class="tm-cat-card" href="#list/balto"><img src="img/batch.jpg" alt="بالطو مطبوع عليه الأسماء" /><span>بالطو</span></a>' +
     '</div></section>' +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">إزاي اسمك يطلع صح</h2><div class="tm-st3">' +
       STEPS.map(function (s) {
         return '<div class="tm-st"><div class="tm-st-im"><img src="' + s.img + '" style="object-position:' + s.pos + '" alt="' + esc(s.t) + '" loading="lazy" /></div><b>' + esc(s.t) + '</b><p class="tm-mut tm-sm">' + esc(s.d) + "</p></div>";
       }).join("") +
     '</div></section>' +
-    '<section class="tm-sec tm-w"><h2 class="tm-sec-h">وممكن رسمة على الجيب</h2>' +
-      '<p class="tm-mut tm-pocket-sub">وردة، أو سنة، أو كوباية قهوة. إنت بتختار.</p>' +
-      '<div class="tm-pocket-row">' +
-        '<figure><img src="img/tulips.jpg" alt="توليب على جيب سكراب" loading="lazy" /></figure>' +
-        POCKET.map(function (p) {
-          var pr = product(p.id), c = pr.colors.filter(function (x) { return x.key === p.color; })[0] || pr.colors[0];
-          var mo = MOTIFS.filter(function (m) { return m.key === p.motif; })[0];
-          return '<figure class="tm-pocket-pv" data-pv data-name-value="' + esc(p.name) + '" data-name-size="5.4" ' +
-            'style="--nx:' + pr.x + ';--ny:' + pr.ny + ';--mx:' + pr.x + ';--my:' + pr.my + ';--mw:' + pr.mw + '">' +
-            '<img src="' + c.img + '" alt="' + esc(p.name) + '" loading="lazy" />' +
-            '<span class="tm-pv-name" data-pv-name style="--tc:' + p.thread + '"></span>' +
-            '<img class="tm-pv-motif" data-pv-motif src="' + mo.img + '" alt="' + esc(mo.label) + '" />' +
-            "</figure>";
-        }).join("") + "</div></section>" +
     '<section class="tm-gift"><div class="tm-w tm-gift-grid"><div class="tm-gift-txt">' +
       '<h2>هدية لحد داخل طب السنّة دي؟</h2>' +
       '<p>بوكس فيه البالطو باسمه، ومج ووتر، وستيكرز، وكارت بكلامك إنت.</p>' +
@@ -224,7 +191,7 @@
     '<section class="tm-sec tm-w"><div class="tm-team-grid"><div class="tm-team-txt">' +
       '<h2>لفريق أو عيادة؟</h2><p class="tm-mut">اطلبوا الأسماء والمقاسات في كشف واحد، ونجهزلكم عرض سعر.</p>' +
       '<a class="tm-btn tm-o tm-btn-auto" href="#teams">اطلب عرض سعر</a></div>' +
-      '<div class="tm-team-im"><img src="img/hall.jpg" alt="فريق" loading="lazy" /></div></div></section>' +
+      '<div class="tm-team-im"><img src="img/kit.jpg" alt="طقم بالطو مع الأدوات" loading="lazy" /></div></div></section>' +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">أسئلة قبل الطلب</h2><div class="tm-faq-list">' +
       FAQ.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") +
     "</div></section>";
@@ -268,8 +235,6 @@
         'style="--nx:' + p.x + ';--ny:' + p.ny + ';--mx:' + p.x + ';--my:' + p.my + ';--mw:' + p.mw + '">' +
         '<img class="tm-pv-img" id="pImg" src="' + col.img + '" alt="' + esc(p.name) + '" />' +
         '<span class="tm-pv-name" data-pv-name aria-hidden="true"></span>' +
-        '<img class="tm-pv-motif" data-pv-motif hidden alt="" />' +
-        '<span class="tm-pv-hint">معاينة تقريبية للاسم</span>' +
       "</div>" +
       '<div class="tm-thumbs">' + p.colors.map(function (c, i) {
         return '<button type="button" class="' + (i === 0 ? "on" : "") + '" data-thumb data-img="' + c.img + '"><img src="' + c.img + '" alt="' + esc(c.label) + '" /></button>';
@@ -298,18 +263,13 @@
           SIZES.map(function (s) {
             return '<button type="button" class="tm-tg' + (s === "M" ? " on" : "") + '" data-size="' + s + '">' + s + "</button>";
           }).join("") + "</div></div>" +
-        '<div class="tm-grp"><span class="tm-grp-t">رسمة على الجيب <small class="tm-hp">(اختياري)</small></span><div class="tm-mo-row">' +
-          '<button type="button" class="tm-mo' + (!S.motif ? " on" : "") + '" data-motif data-key="" aria-pressed="' + (!S.motif ? "true" : "false") + '">بدون</button>' +
-          MOTIFS.map(function (m) {
-            return '<button type="button" class="tm-mo' + (S.motif && S.motif.key === m.key ? " on" : "") + '" data-motif data-key="' + m.key + '" aria-pressed="false"><img src="' + m.img + '" alt="' + esc(m.label) + '" loading="lazy" /></button>';
-          }).join("") + "</div></div>" +
         '<p class="tm-pd-proof">مش بنبدأ التطريز غير بعد ما توافق على صورة الاسم على واتساب.</p>' +
       "</div>" +
       '<p class="tm-pd-delivery">بيوصل خلال ٥ لـ ٧ أيام من موافقتك على الاسم.</p>' +
     "</section>" +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">شكله على الطبيعة</h2><div class="tm-pocket-row tm-two">' +
       '<figure><img src="img/macro.jpg" alt="التطريز عن قرب" loading="lazy" /><figcaption>التطريز عن قرب</figcaption></figure>' +
-      '<figure><img src="' + p.worn + '" alt="' + esc(p.wornAlt) + '" loading="lazy" /><figcaption>وهو ملبوس</figcaption></figure>' +
+      '<figure><img src="' + p.colors[0].img + '" alt="' + esc(p.name) + '" loading="lazy" /><figcaption>القطعة كاملة</figcaption></figure>' +
     "</div></section>" +
     '<section class="tm-sec tm-w tm-acc">' +
       "<details open><summary>الخامة والتفصيل</summary><div class=\"tm-acc-body\"><p>" + esc(p.desc) + "</p><p>الأسماء بتتطرّز بخيط على ماكينة، وبنبعتلك صورة الحروف قبل التطريز.</p></div></details>" +
@@ -406,14 +366,6 @@
         $$("[data-size]").forEach(function (x) { x.classList.toggle("on", x === b); });
       });
     });
-    $$("[data-motif]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var k = b.getAttribute("data-key");
-        S.motif = k ? MOTIFS.filter(function (m) { return m.key === k; })[0] : null;
-        $$("[data-motif]").forEach(function (x) { x.classList.toggle("on", x === b); });
-        paintPreview(pv);
-      });
-    });
     $$("[data-thumb]").forEach(function (b) {
       b.addEventListener("click", function () {
         $("#pImg").src = b.getAttribute("data-img");
@@ -434,7 +386,7 @@
         color: c.key, colorLabel: c.label, colorHex: c.hex, img: c.img,
         size: sel.size, qty: sel.qty,
         thread: S.thread.label, threadHex: S.thread.hex,
-        motif: S.motif ? S.motif.key : "", motifLabel: S.motif ? S.motif.label : ""
+        motif: "", motifLabel: ""
       });
       saveCart();
       location.hash = "#cart";
@@ -455,13 +407,12 @@
           '<div class="tm-cl-im" data-pv data-name-value="' + esc(l.name ? (l.prefix ? "د. " : "") + l.name : "") + '" data-name-size="5">' +
             '<img src="' + l.img + '" alt="' + esc(l.slug) + '" />' +
             '<span class="tm-pv-name" data-pv-name style="--tc:' + l.threadHex + '"></span>' +
-            '<img class="tm-pv-motif" data-pv-motif hidden alt="" />' +
-          "</div>" +
+              "</div>" +
           "<div><b>" + esc(nameOf(l)) + "</b>" +
             '<div class="tm-mut">' + (l.name ? "الاسم: " + esc((l.prefix ? "د. " : "") + l.name) : "من غير اسم") +
               " · المقاس " + esc(l.size) + " · " + esc(l.colorLabel) +
               (l.name ? " · خيط " + esc(l.thread) : "") +
-              (l.motifLabel ? " · " + esc(l.motifLabel) : "") + " · عدد " + l.qty + "</div>" +
+              " · عدد " + l.qty + "</div>" +
             '<div class="tm-cl-pr">' + money(lineTotal(l)) + "</div>" +
             '<div class="tm-cl-actions">' +
               '<a href="#p/' + l.slug + '">تعديل</a>' +
@@ -573,7 +524,7 @@
         payment: pay,
         items: S.cart.map(function (l) {
           return { sku: l.pid, product: nameOf(l), name: l.name ? (l.prefix ? "د. " : "") + l.name : "",
-            color: l.colorLabel, size: l.size, qty: l.qty, motif: l.motifLabel || "بدون",
+            color: l.colorLabel, size: l.size, qty: l.qty,
             thread: l.name ? l.thread : "", unit: l.price + (l.name ? C.embroidery : 0), line: lineTotal(l),
             boxName: l.boxName || "", boxMsg: l.boxMsg || "" };
         }),
