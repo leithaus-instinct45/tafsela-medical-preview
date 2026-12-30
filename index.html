@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#316D5C">
+<title>تفصيلة ميديكال — بالطو وسكراب باسمك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23316D5C'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23FFFAE3'%3E%D8%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="tm-demo" role="note">معاينة تجريبية — الطلبات بتتسجل في شيت تفصيلة، ومفيش أي دفع على الموقع</div>
+
+<header class="tm-hd" data-ui-font="Fustat" data-name-font="Baloo Bhaijaan 2">
+  <div class="tm-w tm-hd-row">
+    <a class="tm-brand" href="#home" aria-label="تفصيلة ميديكال">
+      <img class="tm-lg" src="img/logo_h_ink.svg" alt="تفصيلة ميديكال" />
+    </a>
+    <nav class="tm-nav" aria-label="التنقل">
+      <a href="#list">القطع</a>
+      <a href="#box">البوكس</a>
+      <a href="#teams">للفرق</a>
+      <a href="#order/look">طلبي</a>
+    </nav>
+    <div class="tm-hd-actions">
+      <a class="tm-ic" href="#cart" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <i id="cartCount" hidden>0</i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="tm-ft">
+  <div class="tm-w tm-ft-grid">
+    <div class="tm-ft-brand">
+      <span class="tm-ft-lg-txt">تفصيلة ميديكال</span>
+      <p class="tm-ft-tag">بالطو وسكراب عليهم اسمك.</p>
+    </div>
+    <div class="tm-ft-col">
+      <b>القطع</b>
+      <a href="#list/balto">بالطو</a>
+      <a href="#list/scrub">سكراب</a>
+      <a href="#box">بوكس أول يوم</a>
+    </div>
+    <div class="tm-ft-col">
+      <b>تابع طلبك</b>
+      <a href="#order/look">رقم الطلب والموبايل</a>
+      <a href="#teams">عرض سعر لفريق</a>
+    </div>
+    <div class="tm-ft-col">
+      <b>تواصل</b>
+      <a id="footWa" href="#" target="_blank" rel="noreferrer">واتساب</a>
+      <span class="tm-sm" id="footPhone"></span>
+    </div>
+  </div>
+  <div class="tm-w tm-ft-bot">
+    <span>© <span id="year"></span> تفصيلة ميديكال</span>
+    <span>معاينة داخلية — مش منشورة</span>
+  </div>
+</footer>
+
+<nav class="tm-tb" aria-label="التنقل السريع">
+  <a href="#home" data-tab="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#list" data-tab="list">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3-4 4z"/></svg>
+    <span>القطع</span>
+  </a>
+  <a href="#box" data-tab="box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></svg>
+    <span>البوكس</span>
+  </a>
+  <a href="#order/look" data-tab="orders">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+    <span>طلبي</span>
+  </a>
+</nav>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
