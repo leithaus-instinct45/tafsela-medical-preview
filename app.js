@@ -46,7 +46,7 @@
 
   var STEPS = [
     { img: "img/batch.jpg", pos: "50% 50%", t: "بنطبع الاسم على القطعة", d: "الاسم بيتطبع على القماش، وبنختار الخامة واللون معاك قبل ما نبدأ التنفيذ." },
-    { img: "img/kit.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ الطباعة غير لما توافق عليها." },
+    { img: "img/name_closeup.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ الطباعة غير لما توافق عليها." },
     { img: "img/box.jpg", pos: "50% 50%", t: "بنبعتلك الشغل قبل الشحن", d: "بنصوّرك القطعة بعد الطباعة والتغليف، ولو فيها أي حاجة بنعدّلها." }
   ];
   var FAQ = [
@@ -191,7 +191,7 @@
     '<section class="tm-sec tm-w"><div class="tm-team-grid"><div class="tm-team-txt">' +
       '<h2>لفريق أو عيادة؟</h2><p class="tm-mut">اطلبوا الأسماء والمقاسات في كشف واحد، ونجهزلكم عرض سعر.</p>' +
       '<a class="tm-btn tm-o tm-btn-auto" href="#teams">اطلب عرض سعر</a></div>' +
-      '<div class="tm-team-im"><img src="img/kit.jpg" alt="طقم بالطو مع الأدوات" loading="lazy" /></div></div></section>' +
+      '<div class="tm-team-im"><img src="img/team_pieces.jpg" alt="قطع بأسماء مطبوعة" loading="lazy" /></div></div></section>' +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">أسئلة قبل الطلب</h2><div class="tm-faq-list">' +
       FAQ.map(function (f) { return "<details><summary>" + esc(f.q) + "</summary><p>" + esc(f.a) + "</p></details>"; }).join("") +
     "</div></section>";
