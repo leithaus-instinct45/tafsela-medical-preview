@@ -116,7 +116,7 @@ function itemsText(items) {
     var bits = [it.qty + '× ' + it.product];
     if (it.name) bits.push(it.name);
     bits.push('مقاس ' + it.size, it.color);
-    if (it.thread) bits.push('خيط ' + it.thread);
+    if (it.printColor) bits.push('لون ' + it.printColor);
     if (it.motif && it.motif !== 'بدون') bits.push(it.motif);
     if (it.boxName) bits.push(it.boxName);
     if (it.boxMsg) bits.push('كارت: ' + it.boxMsg);

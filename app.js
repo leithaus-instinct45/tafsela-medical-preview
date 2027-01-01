@@ -20,16 +20,16 @@
     black: ["أسود", "#2A2B2C"], sky: ["سماوي", "#9DB4C0"] };
   var PRODUCTS = [
     { id: "coat-f", file: "coat_f", slug: "coat-f", cat: "balto", name: "بالطو طويل، قَصّة بناتي", price: 520,
-      desc: "بالطو بقفل، قماش مريح للشيفت الطويل، والاسم مطرّز على الصدر.",
+      desc: "بالطو بقفل، قماش مريح للشيفت الطويل، والاسم مطبوع على الصدر.",
       keys: ["white"], x: 61.2, ny: 27.4, my: 33.5, mw: 6.8, worn: "img/lab.jpg", wornAlt: "بالطو ملبوس" },
     { id: "coat-m", file: "coat_m", slug: "coat-m", cat: "balto", name: "بالطو طويل، قَصّة رجالي", price: 520,
-      desc: "بالطو بقفل وجيوب، قصّة واسعة ومريحة، والاسم مطرّز على الصدر.",
+      desc: "بالطو بقفل وجيوب، قصّة واسعة ومريحة، والاسم مطبوع على الصدر.",
       keys: ["white"], x: 62.2, ny: 27.4, my: 34.5, mw: 7.5, worn: "img/omar_h.jpg", wornAlt: "بالطو ملبوس" },
     { id: "scrub-f", file: "scrub_f", slug: "scrub-f", cat: "scrub", name: "سكراب تونيك، كم طويل", price: 600,
-      desc: "سكراب كم طويل بقماش خفيف، بيستحمل الغسيل، والاسم مطرّز على الصدر.",
+      desc: "سكراب كم طويل بقماش خفيف، بيستحمل الغسيل، والاسم مطبوع على الصدر.",
       keys: ["sage", "navy", "black", "sky"], x: 64, ny: 29.8, my: 37.5, mw: 7.8, worn: "img/scrubw.jpg", wornAlt: "سكراب ملبوس" },
     { id: "scrub-m", file: "scrub_m", slug: "scrub-m", cat: "scrub", name: "سكراب كلاسيك، نص كم", price: 600,
-      desc: "سكراب نص كم لنص السنة، نفس الخامة ونفس الاسم المطرّز.",
+      desc: "سكراب نص كم لنص السنة، نفس الخامة ونفس الاسم المطبوع.",
       keys: ["sage", "navy", "black", "sky"], x: 65.8, ny: 32.5, my: 41.5, mw: 9.5, worn: "img/omar.jpg", wornAlt: "سكراب ملبوس" }
   ];
   PRODUCTS.forEach(function (p) {
@@ -45,14 +45,14 @@
   var GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية","القليوبية","البحيرة","الغربية","بورسعيد","دمياط","الإسماعيلية","السويس","كفر الشيخ","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح","شمال سيناء","جنوب سيناء"];
 
   var STEPS = [
-    { img: "img/machine.jpg", pos: "50% 70%", t: "بنطرّز على ماكينة", d: "التطريز بيتعمل على ماكينة بخيط، مش طبعة. الغرزة بتدخل القماش وبتفضل معاه." },
-    { img: "img/proof.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ التطريز غير لما توافق." },
-    { img: "img/macro.jpg", pos: "50% 50%", t: "التطريز عن قرب", d: "بتشوف الغرزة على الطبيعة قبل الشحن، ولو فيها أي حاجة بنعدّلها." }
+    { img: "img/batch.jpg", pos: "50% 50%", t: "بنطبع الاسم على القطعة", d: "الاسم بيتطبع على القماش، وبنختار الخامة واللون معاك قبل ما نبدأ التنفيذ." },
+    { img: "img/kit.jpg", pos: "50% 50%", t: "بنبعتلك الحروف الأول", d: "صورة الاسم حرف حرف على واتساب، ومش بنبدأ الطباعة غير لما توافق عليها." },
+    { img: "img/box.jpg", pos: "50% 50%", t: "بنبعتلك الشغل قبل الشحن", d: "بنصوّرك القطعة بعد الطباعة والتغليف، ولو فيها أي حاجة بنعدّلها." }
   ];
   var FAQ = [
-    { q: "الاسم بيطلع إزاي بالظبط؟", a: "بنطرّزه بالخيط على الماكينة. إنت بتختار لون الخيط، وبنبعتلك صورة الحروف قبل ما نبدأ التطريز." },
+    { q: "الاسم بيطلع إزاي بالظبط؟", a: "بنطبعه على القطعة. إنت بتختار لون الطباعة، وبنبعتلك صورة الحروف قبل ما نبدأ الطباعة." },
     { q: "بيوصل امتى؟", a: "٥ لـ ٧ أيام من موافقتك على صورة الاسم." },
-    { q: "أقدر أعدّل الاسم بعد الطلب؟", a: "أيوه قبل ما توافق على صورة الاسم. بعد التطريز مفيش تعديل." },
+    { q: "أقدر أعدّل الاسم بعد الطلب؟", a: "أيوه قبل ما توافق على صورة الاسم. بعد الطباعة مفيش تعديل." },
     { q: "بتوصلوا لكل المحافظات؟", a: "أيوه لكل محافظات مصر. الشحن ٦٠ ج.م وبيتحسب مع الطلب." }
   ];
 
@@ -169,7 +169,7 @@
           '<label class="tm-fl" for="heroName">اسمك</label>' +
           '<input id="heroName" class="tm-in" type="text" autocomplete="off" maxlength="' + C.nameMax + '" placeholder="مثلًا: مريم علي" value="' + esc(S.name) + '" />' +
           '<a class="tm-btn" href="#list">كمّل على البالطو</a>' +
-          '<p class="tm-hp">بالطو بالاسم من ٦٠٠ ج.م — بنبعتلك صورة الاسم قبل ما نطرّزه</p>' +
+          '<p class="tm-hp">بالطو بالاسم من ٦٠٠ ج.م — بنبعتلك صورة الاسم قبل ما نطبعه</p>' +
           '<a class="tm-lk" href="#p/scrub-f">شوفه على سكراب</a>' +
         '</div>' +
       '</div>' +
@@ -219,7 +219,7 @@
           '<a class="tm-pc-add" href="#p/' + p.slug + '" style="display:flex;align-items:center;justify-content:center;text-decoration:none">اطلبه بالاسم</a>' +
         "</article>";
       }).join("") + "</div>" +
-      '<p class="tm-note">الاسم المطرّز بيزيد ' + C.embroidery + " ج.م على أي قطعة.</p>" +
+      '<p class="tm-note">الاسم المطبوع بيزيد ' + C.embroidery + " ج.م على أي قطعة.</p>" +
     "</section>";
   }
 
@@ -244,16 +244,16 @@
       '<div class="tm-pd-price"><b id="pdPrice">' + money(base) + '</b><span class="tm-pd-fee">+ ' + C.embroidery + " ج.م للاسم</span></div>" +
       '<p class="tm-pd-desc">' + esc(p.desc) + "</p>" +
       '<div class="tm-emb">' +
-        '<div class="tm-emb-head"><label class="tm-fl" for="pName">الاسم اللي هيتطرّز</label>' +
+        '<div class="tm-emb-head"><label class="tm-fl" for="pName">الاسم اللي هيتطبع</label>' +
         '<span class="tm-hp">عربي أو إنجليزي، لحد ' + C.nameMax + " حرف</span></div>" +
         '<input id="pName" class="tm-in" type="text" autocomplete="off" maxlength="' + C.nameMax + '" placeholder="مثلًا: مريم علي" value="' + esc(S.name) + '" />' +
         '<div class="tm-emb-row"><button type="button" class="tm-tg' + (S.prefix ? " on" : "") + '" id="prefixBtn" aria-pressed="' + (S.prefix ? "true" : "false") + '">د. قبل الاسم</button>' +
         '<span class="tm-hp">تقدر تشيلها لو الاسم مش ليه لقب</span></div>' +
-        '<div class="tm-grp"><span class="tm-grp-t">لون الخيط</span><div class="tm-sw-row">' +
+        '<div class="tm-grp"><span class="tm-grp-t">لون الطباعة</span><div class="tm-sw-row">' +
           THREADS.map(function (t) {
             return '<button type="button" class="tm-sw' + (t.hex === S.thread.hex ? " on" : "") + '" data-thread data-hex="' + t.hex + '" data-label="' + t.label + '" style="--c:' + t.hex + '" aria-label="' + t.label + '" title="' + t.label + '"></button>';
           }).join("") + "</div>" +
-          '<span class="tm-hp" id="threadLabel">الخيط: ' + esc(S.thread.label) + "</span></div>" +
+          '<span class="tm-hp" id="threadLabel">لون الطباعة: ' + esc(S.thread.label) + "</span></div>" +
         '<div class="tm-grp"><span class="tm-grp-t">لون القماش</span><div class="tm-sw-row">' +
           p.colors.map(function (c, i) {
             return '<button type="button" class="tm-sw' + (i === 0 ? " on" : "") + '" data-color data-key="' + c.key + '" data-img="' + c.img + '" style="--c:' + c.hex + '" aria-label="' + esc(c.label) + '" title="' + esc(c.label) + '"></button>';
@@ -263,16 +263,16 @@
           SIZES.map(function (s) {
             return '<button type="button" class="tm-tg' + (s === "M" ? " on" : "") + '" data-size="' + s + '">' + s + "</button>";
           }).join("") + "</div></div>" +
-        '<p class="tm-pd-proof">مش بنبدأ التطريز غير بعد ما توافق على صورة الاسم على واتساب.</p>' +
+        '<p class="tm-pd-proof">مش بنبدأ الطباعة غير بعد ما توافق على صورة الاسم على واتساب.</p>' +
       "</div>" +
       '<p class="tm-pd-delivery">بيوصل خلال ٥ لـ ٧ أيام من موافقتك على الاسم.</p>' +
     "</section>" +
     '<section class="tm-sec tm-w"><h2 class="tm-sec-h">شكله على الطبيعة</h2><div class="tm-pocket-row tm-two">' +
-      '<figure><img src="img/macro.jpg" alt="التطريز عن قرب" loading="lazy" /><figcaption>التطريز عن قرب</figcaption></figure>' +
+      '<figure><img src="img/batch.jpg" alt="قطع بأسماء مطبوعة" loading="lazy" /><figcaption>أسماء مطبوعة على القطع</figcaption></figure>' +
       '<figure><img src="' + p.colors[0].img + '" alt="' + esc(p.name) + '" loading="lazy" /><figcaption>القطعة كاملة</figcaption></figure>' +
     "</div></section>" +
     '<section class="tm-sec tm-w tm-acc">' +
-      "<details open><summary>الخامة والتفصيل</summary><div class=\"tm-acc-body\"><p>" + esc(p.desc) + "</p><p>الأسماء بتتطرّز بخيط على ماكينة، وبنبعتلك صورة الحروف قبل التطريز.</p></div></details>" +
+      "<details open><summary>الخامة والتفصيل</summary><div class=\"tm-acc-body\"><p>" + esc(p.desc) + "</p><p>الأسماء بتتطبع على القطعة، وبنبعتلك صورة الحروف قبل الطباعة.</p></div></details>" +
       "<details><summary>الشحن والاستبدال</summary><div class=\"tm-acc-body\"><p>الشحن " + C.shipping + " ج.م لكل محافظات مصر.</p><p>بيوصل خلال ٥ لـ ٧ أيام من موافقتك على الاسم.</p><p>أي عيب صناعة أو غلط من عندنا بنستبدله على حسابنا.</p></div></details>" +
       "<details><summary>العربون</summary><div class=\"tm-acc-body\"><p>عربون " + C.deposit.amount + " ج.م " + C.deposit.method + " بعد تأكيد الطلب، والباقي عند الاستلام.</p></div></details>" +
     "</section>" +
@@ -347,7 +347,7 @@
       b.addEventListener("click", function () {
         S.thread = { label: b.getAttribute("data-label"), hex: b.getAttribute("data-hex") };
         $$("[data-thread]").forEach(function (x) { x.classList.toggle("on", x === b); });
-        $("#threadLabel").textContent = "الخيط: " + S.thread.label;
+        $("#threadLabel").textContent = "لون الطباعة: " + S.thread.label;
         paintPreview(pv);
       });
     });
@@ -385,7 +385,7 @@
         pid: p.id, slug: p.slug, name: S.name.trim(), prefix: S.prefix, price: p.price,
         color: c.key, colorLabel: c.label, colorHex: c.hex, img: c.img,
         size: sel.size, qty: sel.qty,
-        thread: S.thread.label, threadHex: S.thread.hex,
+        printColor: S.thread.label, threadHex: S.thread.hex,
         motif: "", motifLabel: ""
       });
       saveCart();
@@ -411,7 +411,7 @@
           "<div><b>" + esc(nameOf(l)) + "</b>" +
             '<div class="tm-mut">' + (l.name ? "الاسم: " + esc((l.prefix ? "د. " : "") + l.name) : "من غير اسم") +
               " · المقاس " + esc(l.size) + " · " + esc(l.colorLabel) +
-              (l.name ? " · خيط " + esc(l.thread) : "") +
+              (l.name ? " · لون " + esc(l.printColor) : "") +
               " · عدد " + l.qty + "</div>" +
             '<div class="tm-cl-pr">' + money(lineTotal(l)) + "</div>" +
             '<div class="tm-cl-actions">' +
@@ -479,7 +479,7 @@
         '<label class="tm-pay-opt on"><input type="radio" name="pay" value="instapay" checked /><span><b>إنستاباي</b><small>تحوّل ' + C.deposit.amount + ' ج.م وبعدين ترفع صورة التحويل</small></span></label>' +
         '<label class="tm-pay-opt"><input type="radio" name="pay" value="wallet" /><span><b>محفظة موبايل</b><small>فودافون كاش / اتصالات كاش — نفس الخطوة</small></span></label>' +
         '<label class="tm-pay-opt"><input type="radio" name="pay" value="visa" /><span><b>فيزا / ماستركارد</b><small>هيتبعتلك لينك دفع على واتساب</small></span></label>' +
-        (cod ? '<label class="tm-pay-opt"><input type="radio" name="pay" value="cod" /><span><b>دفع عند الاستلام</b><small>متاح للقطع من غير اسم مطرّز</small></span></label>' : "") +
+        (cod ? '<label class="tm-pay-opt"><input type="radio" name="pay" value="cod" /><span><b>دفع عند الاستلام</b><small>متاح للقطع من غير اسم مطبوع</small></span></label>' : "") +
       "</div></div>" +
       '<p class="tm-err" id="coErr" hidden></p>' +
     "</div>" +
@@ -525,7 +525,7 @@
         items: S.cart.map(function (l) {
           return { sku: l.pid, product: nameOf(l), name: l.name ? (l.prefix ? "د. " : "") + l.name : "",
             color: l.colorLabel, size: l.size, qty: l.qty,
-            thread: l.name ? l.thread : "", unit: l.price + (l.name ? C.embroidery : 0), line: lineTotal(l),
+            printColor: l.name ? l.printColor : "", unit: l.price + (l.name ? C.embroidery : 0), line: lineTotal(l),
             boxName: l.boxName || "", boxMsg: l.boxMsg || "" };
         }),
         totals: { subtotal: sub, shipping: C.shipping, total: total, deposit: C.deposit.amount, rest: Math.max(0, total - C.deposit.amount) },
@@ -613,18 +613,18 @@
     var wa = waLink("مرحبًا تفصيلة، أنا " + o.name + " — طلبي رقم " + o.no + "، حوّلت العربون " + o.deposit + " ج.م " + C.deposit.method + ". عايز أظبط الاسم.");
     return '<section class="tm-w tm-thanks">' +
       "<h1>استلمنا طلبك</h1>" +
-      '<p class="tm-mut">هنراجع الطلب ونبعتلك صورة الاسم على واتساب قبل التطريز.</p>' +
+      '<p class="tm-mut">هنراجع الطلب ونبعتلك صورة الاسم على واتساب قبل الطباعة.</p>' +
       '<p class="tm-ordid">' + esc(o.no) + "</p>" +
       '<div class="tm-sum"><b>ملخص</b><div>الإجمالي: ' + money(o.total) + "<br />العربون: " + money(o.deposit) + " (" + esc(C.deposit.method) + ")<br />الباقي عند الاستلام: " + money(Math.max(0, o.total - o.deposit)) + "</div></div>" +
       '<ol class="tm-stp">' +
         '<li class="on"><b>استلمنا الطلب</b><span>النهارده</span></li>' +
         '<li><b>العربون</b><span>هنأكد التحويل على واتساب</span></li>' +
         '<li><b>صورة الاسم</b><span>هنبعتلك الحروف على واتساب</span></li>' +
-        '<li><b>التطريز</b><span>يبدأ بعد موافقتك</span></li>' +
+        '<li><b>الطباعة</b><span>تبدأ بعد موافقتك</span></li>' +
         '<li><b>الشحن</b><span>هيوصلك رقم الشحنة</span></li>' +
         '<li><b>وصلك</b><span>جزء من الحكاية كاملة</span></li>' +
       "</ol>" +
-      '<div class="tm-wa-note">الاسم بيتأكد على واتساب قبل التطريز — ابعتلنا رقم طلبك ' + esc(o.no) + " وهنرد عليك بصورة الحروف.</div>" +
+      '<div class="tm-wa-note">الاسم بيتأكد على واتساب قبل الطباعة — ابعتلنا رقم طلبك ' + esc(o.no) + " وهنرد عليك بصورة الحروف.</div>" +
       '<div class="tm-thanks-actions">' +
         '<a class="tm-btn" href="' + wa + '" target="_blank" rel="noreferrer">ابعتنى على واتساب وأنا أكمل</a>' +
         '<a class="tm-btn tm-o" href="#order/look">تابع الطلب</a>' +
@@ -666,13 +666,13 @@
         var wa = waLink("مرحبًا تفصيلة، طلبي " + no + " — بخصوص صورة الاسم.");
         out.innerHTML = '<div class="tm-proof">' +
           '<div class="tm-status">' + esc(st) + "</div>" +
-          "<h2 class=\"tm-h2sm\" style=\"margin-top:14px\">الاسم المطرّز</h2>" +
+          "<h2 class=\"tm-h2sm\" style=\"margin-top:14px\">الاسم المطبوع</h2>" +
           (nm ? tiles(nm) : '<p class="tm-mut">مفيش اسم على الطلب ده.</p>') +
-          '<p class="tm-mut tm-sm">راجع الحروف حرف حرف. لو فيه حاجة غلط قولنا قبل التطريز.</p>' +
+          '<p class="tm-mut tm-sm">راجع الحروف حرف حرف. لو فيه حاجة غلط قولنا قبل الطباعة.</p>' +
           (lines ? "<h2 class=\"tm-h2sm\" style=\"margin-top:18px\">القطع</h2>" + lines : "") +
         "</div>" +
         '<div class="tm-look-actions">' +
-          '<a class="tm-btn" href="' + waLink("مرحبًا تفصيلة، طلبي " + no + " — الاسم مظبوط، طرّزوه.") + '" target="_blank" rel="noreferrer">تمام، طرّزوه</a>' +
+          '<a class="tm-btn" href="' + waLink("مرحبًا تفصيلة، طلبي " + no + " — الاسم مظبوط، اطبعوه.") + '" target="_blank" rel="noreferrer">تمام، اطبعوه</a>' +
           '<a class="tm-btn tm-o" href="' + waLink("مرحبًا تفصيلة، طلبي " + no + " — فيه حاجة عايز أعدّلها في الاسم.") + '" target="_blank" rel="noreferrer">فيه حاجة تتعدّل</a>' +
         "</div>";
         btn.disabled = false; btn.textContent = "هات طلبي";
@@ -703,7 +703,7 @@
       '<div class="tm-field"><label class="tm-fl" for="boxMsg">كلام الكارت</label>' +
         '<input id="boxMsg" class="tm-in" type="text" maxlength="120" placeholder="مبروك يا دكتور — أول شيفت من كتير" /></div>' +
       '<button type="button" class="tm-btn" id="boxAdd" style="margin-top:20px">ضيف البوكس للسلة</button>' +
-      '<p class="tm-hp">السعر بيشمل الاسم المطرّز والتغليف. الشحن ' + C.shipping + " ج.م.</p></section>";
+      '<p class="tm-hp">السعر بيشمل الاسم المطبوع والتغليف. الشحن ' + C.shipping + " ج.م.</p></section>";
   }
   function bindBox() {
     if (!$("#boxAdd")) return;
@@ -722,7 +722,7 @@
       S.cart.push({
         pid: b.id, slug: "box", name: n, prefix: false, price: b.price,
         color: "—", colorLabel: "—", colorHex: "#F1EBDF", img: "img/box.jpg",
-        size: $("#boxSize").value, qty: 1, thread: "", threadHex: "#316D5C", motif: "", motifLabel: "",
+        size: $("#boxSize").value, qty: 1, printColor: "", threadHex: "#316D5C", motif: "", motifLabel: "",
         boxName: b.name + " · " + $("#boxCut").value, boxMsg: $("#boxMsg").value.trim()
       });
       saveCart();
